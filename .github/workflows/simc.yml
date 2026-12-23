@@ -7,15 +7,11 @@ name: SimulationCraft download
 # the zips that hold it, for app versions before v0.22.1. The app reads that
 # manifest to tell you when a newer SimulationCraft is out, and its Update
 # button downloads the zip for your computer (src/sim/simc-update.js).
-# Runs every week on a public repository (Actions minutes are free there) for
-# Windows, Mac (arm64 and x64) and Linux. On a private repository the weekly
-# run builds nothing, since the app can't download from it; run it from the
-# Actions tab there (Windows and Linux ticked by default, Mac when ticked: a Mac
-# build minute costs ten Linux minutes). A platform not built keeps its last
-# build. It skips a platform whose build already has SimulationCraft's newest commit.
+# Runs manually from the Actions tab (Windows and Linux ticked by default, Mac
+# when ticked: a Mac build minute costs ten Linux minutes on a private repo).
+# A platform not built keeps its last build. It skips a platform whose build
+# already has SimulationCraft's newest commit.
 on:
-  schedule:
-    - cron: '17 9 * * 3'
   workflow_dispatch:
     inputs:
       force:
